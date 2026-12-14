@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Self-contained build file: nbproject/build-impl.xml ki zaroorat nahi. -->
+<project name="CampusFix" default="default" basedir=".">
+    <description>Builds and runs CampusFix.</description>
+
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="main.class" value="campusfix.main.Main"/>
+    <property name="dist.jar" value="${dist.dir}/CampusFix.jar"/>
+
+    <target name="init">
+        <mkdir dir="${classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile" depends="init" description="Compile all sources">
+        <javac srcdir="${src.dir}" destdir="${classes.dir}" includeantruntime="false"
+               source="1.8" target="1.8" encoding="UTF-8" debug="true">
+            <compilerarg value="-Xlint:-options"/>
+        </javac>
+    </target>
+
+    <target name="jar" depends="compile" description="Build runnable jar">
+        <jar destfile="${dist.jar}" basedir="${classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="run" depends="compile" description="Run CampusFix">
+        <!-- dir=basedir: data folder project ke andar hi banega -->
+        <java classname="${main.class}" classpath="${classes.dir}" fork="true" dir="${basedir}"/>
+    </target>
+
+    <target name="debug" depends="run"/>
+    <target name="clean" description="Delete build output">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+    <target name="build" depends="jar"/>
+    <target name="default" depends="jar"/>
+</project>
